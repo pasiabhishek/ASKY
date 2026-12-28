@@ -1,103 +1,108 @@
-# ASKY 🎙️
+<div align="center">
 
-**A**rtificial **S**olutions for **K**nowledge **Y**ield — a simple voice-controlled desktop assistant written in Python.
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,100:404040&height=190&section=header&text=ASKY&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Artificial%20Solutions%20for%20Knowledge%20Yield&descSize=16&descColor=d4d4d4&descAlignY=60&animation=fadeIn"/>
 
-ASKY listens for your voice commands, talks back out loud, and can open websites, run searches, and pull quick answers from Wikipedia.
+<img src="https://readme-typing-svg.demolab.com?font=Instrument+Serif&size=24&duration=3000&pause=900&color=A3A3A3&center=true&vCenter=true&width=760&lines=Python+Desktop+Assistant;Type+a+command%2C+hear+the+reply;Search+Google%2C+YouTube+%26+Wikipedia" />
 
-## Features
+<br/>
 
-- 🗣️ **Voice input** — listens through your microphone and converts speech to text with Google's speech recognition
-- 🔊 **Voice output** — replies out loud using text-to-speech
-- 👋 **Time-aware greeting** — greets you with "Good Morning / Afternoon / Evening / Night" based on the current time
-- 📺 **YouTube** — open YouTube or search it directly by voice
-- 🔍 **Google** — open Google or search it directly by voice
-- 📖 **Wikipedia** — get a quick two-sentence summary of any topic
-- 🕒 **Time** — ask ASKY for the current time
-- 👋 **Exit commands** — say "bye", "exit", "close", "shutdown", or "done" to quit
+<a href="https://github.com/pasiabhishek/ASKY"><img src="https://img.shields.io/badge/GITHUB_REPO-050505?style=for-the-badge&logo=github&logoColor=white"/></a>
+<a href="https://www.python.org/"><img src="https://img.shields.io/badge/PYTHON-262626?style=for-the-badge&logo=python&logoColor=white"/></a>
+<a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/UV-404040?style=for-the-badge&logo=uv&logoColor=white"/></a>
 
-## Requirements
+</div>
 
-- Python **3.14** or higher
-- A working microphone
-- An internet connection (speech recognition and Wikipedia lookups use online services)
-- [PortAudio](http://www.portaudio.com/), required by `PyAudio`, which `speech_recognition` needs to access your microphone:
-  - **macOS:** `brew install portaudio`
-  - **Ubuntu/Debian:** `sudo apt-get install portaudio19-dev`
-  - **Windows:** usually installs via pip without extra steps
+<br/>
 
-## Installation
+## A Simple Python Desktop Assistant.
 
-This project uses [uv](https://github.com/astral-sh/uv) for dependency management.
+**ASKY** takes typed commands and replies with text and speech. It opens websites, runs searches, reads short Wikipedia summaries and tells the time.
 
-```bash
-# Clone the repository
-git clone https://github.com/<your-username>/ASKY.git
-cd ASKY
+> Voice input is in progress: the speech recognition function is written but not yet connected.
 
-# Install dependencies
-uv sync
-```
+<br/>
 
-Prefer plain `pip`? You'll also need PyAudio for microphone access:
+---
 
-```bash
-pip install pyttsx3 SpeechRecognition wikipedia pyaudio
-```
+## 01 &nbsp; Key Features
 
-## Usage
+| Area | Capabilities |
+|:--|:--|
+| **Spoken replies** | Text-to-speech with `pyttsx3` |
+| **Greeting** | Changes with the time of day |
+| **Web** | Opens and searches Google and YouTube |
+| **Wikipedia** | Two-sentence topic summaries |
+| **Time** | Tells the current time |
 
-Run the assistant:
+<br/>
 
-```bash
-uv run main.py
-```
+---
 
-Or, without uv:
+## 02 &nbsp; Technology Stack
 
-```bash
-python main.py
-```
+<div align="center">
 
-ASKY will greet you and start listening. Try commands like:
+<img src="https://skillicons.dev/icons?i=python,git,github&theme=dark"/>
 
-| Say...                                         | ASKY does...                           |
-|-------------------------------------------------|-----------------------------------------|
-| "open youtube"                                   | Opens youtube.com                       |
-| "search cats on youtube"                         | Searches YouTube for "cats"             |
-| "open google"                                    | Opens google.com                        |
-| "search python tutorials on google"              | Searches Google for "python tutorials"  |
-| "wikipedia albert einstein"                      | Reads a short Wikipedia summary         |
-| "what's the time" / "time"                       | Tells you the current time              |
-| "bye" / "exit" / "close" / "shutdown" / "done"   | Shuts ASKY down                         |
+</div>
 
-## Project Structure
+<br/>
 
-```
+| Layer | Technologies |
+|:--|:--|
+| **Language** | Python 3.14+ |
+| **Libraries** | pyttsx3, SpeechRecognition, wikipedia |
+| **Tooling** | uv |
+
+<br/>
+
+---
+
+## 03 &nbsp; Commands
+
+| Type | ASKY does |
+|:--|:--|
+| `open youtube` / `open google` | Opens the site |
+| `search cats youtube` | Searches YouTube |
+| `search cats google` | Searches Google |
+| `wikipedia albert einstein` | Reads a summary |
+| `time` | Tells the time |
+| `bye`, `exit`, `close`, `shutdown`, `done` | Quits |
+
+<br/>
+
+---
+
+## 04 &nbsp; Project Structure
+
+```text
 ASKY/
-├── main.py          # Core assistant logic
-├── pyproject.toml   # Project metadata and dependencies
-├── uv.lock          # Locked dependency versions
+├── main.py           Assistant logic
+├── pyproject.toml    Dependencies
+├── uv.lock           Locked versions
 └── README.md
 ```
 
-## How It Works
+<br/>
 
-1. `listen()` captures audio from your microphone and transcribes it using Google's speech recognition API.
-2. The transcribed text is matched against a set of simple keyword rules in `main()`.
-3. Matching commands trigger helper functions (`open_website`, `search_youtube`, `search_google`, `search_wikipedia`).
-4. `talk()` uses `pyttsx3` to speak ASKY's responses out loud.
+---
 
-## Roadmap Ideas
+## 05 &nbsp; Run Locally
 
-- [ ] Wake-word detection instead of always-on listening
-- [ ] More natural language parsing for commands
-- [ ] Configurable voice, speed, and language
-- [ ] Additional integrations (weather, news, calendar, etc.)
+```bash
+git clone https://github.com/pasiabhishek/ASKY.git
+cd ASKY
+uv sync
+uv run main.py
+```
 
-## Contributing
+An internet connection is needed for searches and Wikipedia.
 
-Contributions are welcome! Feel free to open an issue or submit a pull request.
+<br/>
 
-## License
+---
 
-No license has been specified yet. Consider adding one (e.g. MIT) if you plan to share or accept contributions.
+## 06 &nbsp; Roadmap
+
+- [ ] Connect voice input
+- [ ] Improve command parsing
